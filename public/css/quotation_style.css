@@ -1,0 +1,161 @@
+body {
+    background-color: #ffffff; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #212529;
+}
+
+
+.container {
+    background-color: #f8f9fa;
+    padding: 30px 35px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+    margin-top: 30px;
+    animation: fadeInUp 0.6s ease-in-out;
+}
+
+h2, h4, h5 {
+    font-weight: bold;
+    color: #343a40;
+    margin-bottom: 20px;
+}
+
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    color: #212529;
+    margin-bottom: 1rem;
+    border: 1px solid #dee2e6;
+}
+
+.table th, .table td {
+    padding: 10px 12px;
+    border: 1px solid #dee2e6;
+    text-align: left;
+}
+
+.table thead {
+    background-color: #e9ecef;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #f1f3f5;
+}
+
+.table tbody tr:hover {
+    background-color: #e2e6ea;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+}
+
+.notes-section {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #495057;
+    background-color: #fff3cd;
+    border-left: 5px solid #ffeeba;
+    padding: 12px 18px;
+    border-radius: 4px;
+}
+
+
+.form-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+
+.form-group label {
+    width: 100%; 
+    font-weight: 500;
+    color: #343a40;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    flex: 1 1 calc(33.333% - 15px); 
+    min-width: 220px;
+    max-width: 300px;
+    padding: 8px 10px;
+    font-size: 14px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #212529;
+}
+
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    .table th, .table td {
+        padding: 8px 10px;
+    }
+
+    h2, h4, h5 {
+        font-size: 18px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        flex: 1 1 100%; 
+    }
+
+    .form-group label {
+        width: 100%; 
+        margin-bottom: 5px;
+    }
+}
