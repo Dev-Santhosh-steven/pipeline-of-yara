@@ -1,64 +1,65 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Pipeline of YARA — Sales Pipeline & Quotation System
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel web application that tracks a customer's journey from the first showroom visit to the final payment. Sales staff register visitors, record product demos, build quotations with dynamic pricing, and generate printable invoices and payment receipts.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-8-FF2D20?logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-7.3%2B%20%7C%208-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Workflow
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```
+Visitor  →  Product demo  →  Quotation  →  Approval  →  Invoice  →  Payment
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Each quotation moves through the statuses **Pending → Approved → Completed** (or **Cancelled**).
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Visitor onboarding** — register new visitors and look up existing ones
+- **Product demos** — record which products were demonstrated and view demo details
+- **Quotations** — add multiple products per quotation with dynamic pricing, then edit or view them
+- **Role-based approval** — area sales manager (ASM) fields on quotations for the approval flow
+- **Invoices & receipts** — print-ready quotation and payment receipt pages, with PDF export via DomPDF
+- **Payment tracking** — record payment details against each quotation
+- **Status management** — pending, approved, completed and cancelled
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Tech stack
 
-## Laravel Sponsors
+| Layer | Technology |
+|---|---|
+| Backend | PHP, Laravel 8, Eloquent ORM |
+| Frontend | Blade templates, Bootstrap, JavaScript |
+| Database | MySQL |
+| PDF | barryvdh/laravel-dompdf |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Project structure
 
-### Premium Partners
+```
+app/Http/Controllers/   VisitorController, DemoController
+app/Models/             Visitor, ExistingVisitor, DemoDetail, Quotation,
+                        QuotationProduct, Product, ProductModel, Payment, AsmDetail
+resources/views/visitor/ create, list, demo, quotation, editQuotation,
+                        showQuotation, payment_details, payment_receipt, print
+database/seeders/       DatabaseSeeder, ExistingVisitorsSeeder
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+## Getting started
 
-## Contributing
+```bash
+git clone https://github.com/Dev-Santhosh-steven/pipeline-of-yara.git
+cd pipeline-of-yara
+composer install
+cp .env.example .env
+php artisan key:generate
+# set DB_DATABASE, DB_USERNAME and DB_PASSWORD in .env
+php artisan migrate --seed
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Open http://127.0.0.1:8000
 
-## Code of Conduct
+## Author
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Santhosh** — [GitHub](https://github.com/Dev-Santhosh-steven)
